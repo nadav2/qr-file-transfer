@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Offline QR Transfer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .status { margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Offline QR Transfer Test</h1>
+        
+        <div class="section">
+            <h2>Test Links</h2>
+            <p>Open these in your browser to test the offline functionality:</p>
+            <ul>
+                <li><a href="gui/sender/" target="_blank">Sender (Offline)</a></li>
+                <li><a href="gui/reader/" target="_blank">Reader (Offline)</a></li>
+                <li><a href="gui/chunker/" target="_blank">Chunker (Already Offline)</a></li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Instructions</h2>
+            <ol>
+                <li><strong>Sender:</strong> Upload a file and it will generate QR codes using Pyodide offline</li>
+                <li><strong>Reader:</strong> Point your camera at the QR codes to decode them offline</li>
+                <li><strong>Chunker:</strong> Split files into chunks for company transfer protocols (already working offline)</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>Implementation Notes</h2>
+            <p>All three interfaces now work completely offline using:</p>
+            <ul>
+                <li><strong>Pyodide:</strong> Python runtime in the browser</li>
+                <li><strong>Web Workers:</strong> Background processing for better performance</li>
+                <li><strong>Simplified LT Codes:</strong> Basic fountain coding implementation (can be enhanced)</li>
+            </ul>
+            
+            <p><strong>File Structure:</strong></p>
+            <ul>
+                <li><code>gui/sender/pyIndex.js</code> + <code>pyWorker.js</code> - Offline sender</li>
+                <li><code>gui/reader/pyIndex.js</code> + <code>pyWorker.js</code> - Offline reader</li>
+                <li><code>gui/*/py_module/</code> - Python modules for LT encoding/decoding</li>
+                <li><code>gui/*/index.js</code> - Legacy server-based versions (still available)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
